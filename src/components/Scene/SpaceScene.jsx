@@ -9,7 +9,7 @@ import Satellite from '../Satellite/Satellite.jsx';
 import GroundCoverageCone from '../Satellite/GroundCoverageCone.jsx';
 import CameraController from './CameraController.jsx';
 import Starfield from './Starfield.jsx';
-import { toRadians } from '../../utils/orbitalCalculations.js';
+import { formatNumber, formatPeriod, toRadians } from '../../utils/orbitalCalculations.js';
 
 export default function SpaceScene({
   orbit,
@@ -21,11 +21,17 @@ export default function SpaceScene({
 }) {
   const controlsRef = useRef();
   const [satellitePosition, setSatellitePosition] = useState(new THREE.Vector3(0, 0, 0));
+  const [satelliteInfoOpen, setSatelliteInfoOpen] = useState(false);
   const orbitRadius = getVisualOrbitRadius(orbit.orbitalRadiusKm);
 
   return (
     <div className="scene-shell">
-      <Canvas camera={{ position: [7, 4, 9], fov: 48 }} dpr={[1, 2]} gl={{ antialias: true }}>
+      <Canvas
+        camera={{ position: [7, 4, 9], fov: 48 }}
+        dpr={[1, 2]}
+        gl={{ antialias: true }}
+        onPointerMissed={() => setSatelliteInfoOpen(false)}
+      >
         <color attach="background" args={['#020711']} />
         <fog attach="fog" args={['#020711', 26, 120]} />
         <ambientLight intensity={0.32} />
@@ -44,6 +50,7 @@ export default function SpaceScene({
             resetToken={resetToken}
             setSatellitePosition={setSatellitePosition}
             setSimulationTime={setSimulationTime}
+            onSatelliteClick={() => setSatelliteInfoOpen(true)}
           />
         </Suspense>
 
@@ -66,6 +73,7 @@ export default function SpaceScene({
         <span>LIVE ORBIT PROPAGATION</span>
         <strong>{orbit.classification}</strong>
       </div>
+      {satelliteInfoOpen && <OrbitInfoPopup orbit={orbit} onClose={() => setSatelliteInfoOpen(false)} />}
     </div>
   );
 }
@@ -78,6 +86,7 @@ function OrbitalVehicle({
   resetToken,
   setSatellitePosition,
   setSimulationTime,
+  onSatelliteClick,
 }) {
   const vehicleRef = useRef();
   const angleRef = useRef(0);
@@ -132,9 +141,44 @@ function OrbitalVehicle({
     <group>
       <OrbitTrail points={trailPoints} />
       <GroundCoverageCone satellitePosition={vehicleRef.current?.position ?? new THREE.Vector3(orbitRadius, 0, 0)} coverage={orbit.coverage} />
-      <group ref={vehicleRef}>
+      <group
+        ref={vehicleRef}
+        onClick={(event) => {
+          event.stopPropagation();
+          onSatelliteClick();
+        }}
+      >
         <Satellite scale={Math.max(0.7, Math.min(1.1, orbitRadius / 8))} />
       </group>
     </group>
+  );
+}
+
+function OrbitInfoPopup({ orbit, onClose }) {
+  return (
+    <div className="orbit-info-popup" role="dialog" aria-label="Satellite orbit information">
+      <div className="orbit-info-header">
+        <span>SATELLITE INFO</span>
+        <button type="button" onClick={onClose} aria-label="Close orbit information">
+          Close
+        </button>
+      </div>
+      <div className="orbit-info-grid">
+        <InfoRow label="Current Altitude" value={`${formatNumber(orbit.altitudeKm, 0)} km`} />
+        <InfoRow label="Velocity" value={`${formatNumber(orbit.velocityKmS, 2)} km/s`} />
+        <InfoRow label="Orbital Period" value={formatPeriod(orbit.periodSeconds)} />
+        <InfoRow label="Orbit Type" value={orbit.orbitType} />
+        <InfoRow label="Coverage Radius" value={`${formatNumber(orbit.coverage.coverageRadiusKm, 0)} km`} />
+      </div>
+    </div>
+  );
+}
+
+function InfoRow({ label, value }) {
+  return (
+    <div className="orbit-info-row">
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
   );
 }
