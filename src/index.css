@@ -1,0 +1,358 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #020711;
+  color: #e7f0fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 45% 20%, rgba(49, 103, 155, 0.18), transparent 32%),
+    linear-gradient(135deg, #020711 0%, #07111f 52%, #030812 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.45rem;
+  border: 1px solid rgba(139, 193, 222, 0.22);
+  border-radius: 6px;
+  color: #dceeff;
+  background: rgba(17, 31, 49, 0.78);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+button:hover {
+  border-color: rgba(114, 205, 255, 0.52);
+  background: rgba(27, 54, 80, 0.9);
+  transform: translateY(-1px);
+}
+
+.primary-action {
+  background: linear-gradient(180deg, rgba(40, 112, 151, 0.95), rgba(20, 59, 91, 0.95));
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100vw;
+  height: 100vh;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(139, 193, 222, 0.16);
+  border-radius: 8px;
+  background: rgba(6, 15, 27, 0.74);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.top-bar h1 {
+  margin: 0.12rem 0 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.85rem);
+  font-weight: 720;
+  letter-spacing: 0;
+}
+
+.eyebrow,
+.panel-header span,
+.top-status span {
+  color: #80a9c3;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.top-status {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+}
+
+.top-status strong {
+  color: #9ee5ff;
+  font-size: 1rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 19rem) minmax(24rem, 1fr) minmax(280px, 21rem);
+  gap: 1rem;
+  min-height: 0;
+}
+
+.panel,
+.scene-shell {
+  border: 1px solid rgba(139, 193, 222, 0.18);
+  border-radius: 8px;
+  background: rgba(8, 18, 31, 0.68);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(139, 193, 222, 0.14);
+}
+
+.panel-header strong {
+  color: #e9f6ff;
+  font-size: 0.92rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.48rem;
+  margin-bottom: 1rem;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+label,
+.field-label-row span {
+  color: #b5cce0;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(139, 193, 222, 0.18);
+  border-radius: 6px;
+  color: #edf8ff;
+  background: rgba(3, 9, 18, 0.82);
+  padding: 0.62rem 0.72rem;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(114, 205, 255, 0.62);
+}
+
+input[type="range"] {
+  accent-color: #70d2ff;
+  padding: 0;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+
+.scene-shell {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scene-shell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-readout {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(139, 193, 222, 0.2);
+  border-radius: 6px;
+  background: rgba(3, 9, 18, 0.72);
+}
+
+.scene-readout span {
+  color: #9db7ca;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.scene-readout strong {
+  color: #9ee5ff;
+}
+
+.mission-card,
+.telemetry-section {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(139, 193, 222, 0.14);
+  border-radius: 8px;
+  background: rgba(5, 13, 24, 0.58);
+}
+
+.telemetry-section h2 {
+  margin: 0;
+  color: #e8f4ff;
+  font-size: 0.9rem;
+}
+
+.metric-row,
+.system-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.metric-row span,
+.system-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #99b5c9;
+  font-size: 0.78rem;
+}
+
+.metric-row strong,
+.system-row strong {
+  color: #edf8ff;
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.status-pill {
+  justify-self: start;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.status-pill.green {
+  color: #9ef5c2;
+  background: rgba(36, 133, 91, 0.18);
+  border: 1px solid rgba(86, 215, 146, 0.3);
+}
+
+.status-pill.amber {
+  color: #ffd68b;
+  background: rgba(142, 95, 28, 0.18);
+  border: 1px solid rgba(255, 197, 96, 0.3);
+}
+
+.system-bar {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bar-track {
+  height: 0.42rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(100, 126, 146, 0.18);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #65e1c2, #7bc9ff);
+}
+
+.readout {
+  min-height: 2.1rem;
+  border-top: 1px solid rgba(139, 193, 222, 0.1);
+}
+
+.signal-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(94, 200, 255, 0.18);
+  border-radius: 8px;
+  color: #a8cfe3;
+  background: rgba(20, 55, 80, 0.24);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 1120px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-shell {
+    min-height: 35rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 0.65rem;
+  }
+
+  .top-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .top-status {
+    justify-items: start;
+  }
+
+  .scene-shell {
+    min-height: 28rem;
+  }
+}
